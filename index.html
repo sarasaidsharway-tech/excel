@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندسة سارة | مهندسة إنشائية</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط القاهرة (Cairo) وخط تجوال (Tajawal) لدعم اللغة العربية بشكل أنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Font Awesome للأيقونات الهندسية والعامة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // إعدادات Tailwind المخصصة للألوان والخطوط
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        blueprint: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        amberStruct: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-amberStruct-500 selection:text-white">
+
+    <!-- شريط التنقل العلوي (Navbar) -->
+    <header class="fixed top-0 w-full z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار والاسم -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-blueprint-900 dark:bg-amberStruct-500 text-white dark:text-slate-950 flex items-center justify-center font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-blueprint-950 dark:text-white block leading-none">م. سارة</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">هندسة إنشائية وتصميم</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
+                    <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-blueprint-600 dark:hover:text-amberStruct-400 transition-colors">نبذة عني</a>
+                    <a href="#skills" class="text-slate-600 dark:text-slate-300 hover:text-blueprint-600 dark:hover:text-amberStruct-400 transition-colors">المهارات والبرامج</a>
+                    <a href="#experience" class="text-slate-600 dark:text-slate-300 hover:text-blueprint-600 dark:hover:text-amberStruct-400 transition-colors">الخبرات العملية</a>
+                    <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-blueprint-600 dark:hover:text-amberStruct-400 transition-colors">المشاريع الهندسية</a>
+                    <a href="#contact" class="text-slate-600 dark:text-slate-300 hover:text-blueprint-600 dark:hover:text-amberStruct-400 transition-colors">تواصل معي</a>
+                </nav>
+
+                <!-- أزرار التحكم (الوضع الليلي + القائمة للجوال) -->
+                <div class="flex items-center gap-3">
+                    <!-- زر تبديل الوضع الليلي/النهاري -->
+                    <button id="theme-toggle" aria-label="تبديل المظهر" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amberStruct-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+
+                    <!-- زر تحميل السيرة الذاتية -->
+                    <button onclick="downloadCV()" class="hidden sm:flex items-center gap-2 bg-blueprint-900 hover:bg-blueprint-800 dark:bg-amberStruct-500 dark:hover:bg-amberStruct-600 text-white dark:text-slate-950 font-bold py-2.5 px-5 rounded-xl shadow-sm transition-all text-sm">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>تحميل CV</span>
+                    </button>
+
+                    <!-- زر القائمة للهواتف -->
+                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#about" class="mobile-link block py-3 px-4 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">نبذة عني</a>
+            <a href="#skills" class="mobile-link block py-3 px-4 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">المهارات والبرامج</a>
+            <a href="#experience" class="mobile-link block py-3 px-4 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">الخبرات العملية</a>
+            <a href="#projects" class="mobile-link block py-3 px-4 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">المشاريع الهندسية</a>
+            <a href="#contact" class="mobile-link block py-3 px-4 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">تواصل معي</a>
+            <button onclick="downloadCV()" class="w-full mt-2 flex items-center justify-center gap-2 bg-blueprint-900 dark:bg-amberStruct-500 text-white dark:text-slate-950 font-bold py-3 px-5 rounded-xl">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>تحميل السيرة الذاتية (PDF)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- خلفية شبكية هندسية خفيفة -->
+        <div class="absolute inset-0 -z-10 opacity-40 dark:opacity-20 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- النص التعريفي -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blueprint-100 dark:bg-blueprint-950/80 text-blueprint-800 dark:text-amberStruct-400 font-bold text-sm border border-blueprint-200 dark:border-blueprint-800">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>متاحة للاستشارات الهندسية والمشاريع الإنشائية</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                        مرحباً، أنا <br class="sm:hidden">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-blueprint-600 to-blueprint-900 dark:from-amberStruct-400 dark:to-amberStruct-600">
+                            المهندسة سارة
+                        </span>
+                    </h1>
+
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center lg:justify-start gap-3">
+                        <i class="fa-solid fa-helmet-safety text-amberStruct-500"></i>
+                        <span>مهندسة إنشائية (Structural Engineer)</span>
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        متخصصة في التحليل والتصميم الإنشائي للمباني السكنية، التجارية، والمنشآت الخرسانية والمعدنية وفق أحدث الكودات العالمية. أحوّل الرؤى المعمارية إلى هياكل آمنة، اقتصادية، ومستدامة بدقة هندسية عالية.
+                    </p>
+
+                    <!-- أزرار الإجراءات -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blueprint-900 hover:bg-blueprint-800 dark:bg-amberStruct-500 dark:hover:bg-amberStruct-600 text-white dark:text-slate-950 font-bold shadow-lg shadow-blueprint-900/20 dark:shadow-amberStruct-500/20 transition-all flex items-center justify-center gap-2">
+                            <span>استعراض مشاريعي</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold border border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>تواصل معي</span>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 dark:text-amberStruct-400">+5</p>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">سنوات خبرة</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 dark:text-amberStruct-400">+35</p>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">مشروع مُصمم</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-blueprint-900 dark:text-amberStruct-400">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">مطابقة للكودات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- البطاقة البصرية / الصورة الرمزية الهندسية -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+                        <!-- إطار هندسي خلفي -->
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-blueprint-600 to-amberStruct-500 rotate-6 opacity-20 dark:opacity-30"></div>
+                        <div class="absolute inset-0 rounded-3xl border-2 border-dashed border-blueprint-500/40 -rotate-3"></div>
+                        
+                        <!-- البطاقة الرئيسية -->
+                        <div class="relative w-full h-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+                            <!-- رسمة SVG احترافية لمهندسة إنشائية -->
+                            <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-blueprint-50 dark:bg-slate-800 border-4 border-amberStruct-500 flex items-center justify-center mb-4 overflow-hidden shadow-inner">
+                                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- خلفية -->
+                                    <rect width="200" height="200" fill="none"/>
+                                    <!-- الجسم / البدلة الهندسية -->
+                                    <path d="M40 200 C40 155, 70 140, 100 140 C130 140, 160 155, 160 200 Z" fill="#0369a1"/>
+                                    <path d="M85 140 L100 175 L115 140 Z" fill="#ffffff"/>
+                                    <!-- الرقبة -->
+                                    <rect x="90" y="118" width="20" height="26" rx="8" fill="#f1c27d"/>
+                                    <!-- الحجاب / الشعر المهني -->
+                                    <path d="M58 85 C58 50, 142 50, 142 85 C145 120, 138 148, 100 148 C62 148, 55 120, 58 85 Z" fill="#1e293b"/>
+                                    <!-- الوجه -->
+                                    <ellipse cx="100" cy="95" rx="28" ry="33" fill="#ffdbac"/>
+                                    <!-- ملامح لطيفة -->
+                                    <circle cx="90" cy="92" r="2.5" fill="#1e293b"/>
+                                    <circle cx="110" cy="92" r="2.5" fill="#1e293b"/>
+                                    <path d="M93 108 Q100 114 107 108" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <!-- خوذة المهندس (Hard Hat) -->
+                                    <path d="M62 72 C62 42, 138 42, 138 72 Z" fill="#f59e0b"/>
+                                    <rect x="54" y="69" width="92" height="7" rx="3.5" fill="#d97706"/>
+                                    <rect x="95" y="45" width="10" height="24" rx="3" fill="#fbbf24"/>
+                                </svg>
+                            </div>
+                            
+                            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">م. سارة</h3>
+                            <p class="text-sm font-semibold text-blueprint-600 dark:text-amberStruct-400">تصميم إنشائي • نمذجة BIM • إشراف هندسي</p>
+                            
+                            <!-- شارة عائمة -->
+                            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-building-shield text-blueprint-600 dark:text-amberStruct-400"></i>
+                                <span>ACI • Eurocode • SBC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نبذة عني والخدمات الإنشائية -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-wider text-blueprint-600 dark:text-amberStruct-400">التعريف المهني</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">خبرة هندسية تجمع بين الأمان والكفاءة الاقتصادية</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+                    أعمل كمهندسة إنشائية بخبرة واسعة في إعداد الدراسات الإنشائية، النمذجة ثلاثية الأبعاد، ومراجعة المخططات التنفيذية لضمان أعلى درجات الاستدامة ومقاومة الأحمال الزلزالية والرياح.
+                </p>
+            </div>
+
+            <!-- بطاقات التخصصات -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- تخصص 1 -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blueprint-500 dark:hover:border-amberStruct-500 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blueprint-100 dark:bg-blueprint-950 text-blueprint-600 dark:text-amberStruct-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">التحليل والتصميم الإنشائي</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        تصميم المنشآت الخرسانية المسلحة والمعدنية (Steel Structures) والأساسات العميقة والسطحية باستخدام أحدث برمجيات التحليل الإنشائي.
+                    </p>
+                </div>
+
+                <!-- تخصص 2 -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blueprint-500 dark:hover:border-amberStruct-500 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-amberStruct-400/20 text-amberStruct-600 dark:text-amberStruct-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">نمذجة معلومات البناء (BIM)</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        إعداد نماذج Revit Structure متكاملة، كشف التعارضات (Clash Detection) مع التخصصات المعمارية والميكانيكية، وإخراج لوحات تنفيذية دقيقة.
+                    </p>
+                </div>
+
+                <!-- تخصص 3 -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blueprint-500 dark:hover:border-amberStruct-500 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">تحسين القيمة الهندسية والإشراف</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        مراجعة التصاميم القائمة لتحقيق توفير في كميات الحديد والخرسانة (Value Engineering) دون المساس بمعاملات الأمان الإنشائي.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات والبرامج الهندسية -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-wider text-blueprint-600 dark:text-amberStruct-400">الأدوات والتقنيات</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">البرامج الهندسية والمهارات التقنية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- البرامج الهندسية (شريط التقدم) -->
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                        <i class="fa-solid fa-laptop-code text-blueprint-600 dark:text-amberStruct-400"></i>
+                        <span>برمجيات التحليل والنمذجة</span>
+                    </h3>
+
+                    <div class="space-y-5">
+                        <!-- مهارة 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>ETABS & SAFE (تحليل الأبراج والبلاطات والأساسات)</span>
+                                <span class="text-blueprint-600 dark:text-amberStruct-400">95%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="bg-blueprint-600 dark:bg-amberStruct-500 h-full rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <!-- مهارة 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>Autodesk Revit Structure (BIM)</span>
+                                <span class="text-blueprint-600 dark:text-amberStruct-400">92%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="bg-blueprint-600 dark:bg-amberStruct-500 h-full rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <!-- مهارة 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>AutoCAD & AutoCAD Structural Detailing</span>
+                                <span class="text-blueprint-600 dark:text-amberStruct-400">98%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="bg-blueprint-600 dark:bg-amberStruct-500 h-full rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+
+                        <!-- مهارة 4 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>SAP2000 & STAAD.Pro (المنشآت الخاصة والمعدنية)</span>
+                                <span class="text-blueprint-600 dark:text-amberStruct-400">88%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="bg-blueprint-600 dark:bg-amberStruct-500 h-full rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <!-- مهارة 5 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>PROKON & CSI Column (تصميم العناصر الإنشائية)</span>
+                                <span class="text-blueprint-600 dark:text-amberStruct-400">90%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="bg-blueprint-600 dark:bg-amberStruct-500 h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الكودات الهندسية والمهارات التخصصية -->
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-3 mb-6">
+                            <i class="fa-solid fa-book-open text-blueprint-600 dark:text-amberStruct-400"></i>
+                            <span>الكودات والمعايير الهندسية المعتمدة</span>
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <span class="font-extrabold text-blueprint-700 dark:text-amberStruct-400 block">ACI 318</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">الكود الأمريكي للخرسانة المسلحة</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <span class="font-extrabold text-blueprint-700 dark:text-amberStruct-400 block">ASCE 7</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">أحمال الزلازل والرياح</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <span class="font-extrabold text-blueprint-700 dark:text-amberStruct-400 block">SBC 301 / 304</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">كود البناء السعودي الإنشائي</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <span class="font-extrabold text-blueprint-700 dark:text-amberStruct-400 block">AISC 360</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">تصميم المنشآت الفولاذية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-3">مهارات إضافية:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blueprint-50 dark:bg-slate-800 text-blueprint-800 dark:text-slate-200 text-xs font-bold">حصر الكميات (BOQ)</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blueprint-50 dark:bg-slate-800 text-blueprint-800 dark:text-slate-200 text-xs font-bold">مخططات الورشة (Shop Drawings)</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blueprint-50 dark:bg-slate-800 text-blueprint-800 dark:text-slate-200 text-xs font-bold">تصميم البلاطات لاحقة الشد (Post-Tension)</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blueprint-50 dark:bg-slate-800 text-blueprint-800 dark:text-slate-200 text-xs font-bold">تقارير التربة والأساسات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخبرات العملية والمؤهلات العلمية -->
+    <section id="experience" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- الخبرات العملية -->
+                <div>
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-blueprint-900 dark:bg-amberStruct-500 text-white dark:text-slate-950 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">الخبرات العملية</h2>
+                    </div>
+
+                    <div class="relative border-r-2 border-blueprint-200 dark:border-slate-700 pr-6 space-y-8">
+                        <!-- خبرة 1 -->
+                        <div class="relative">
+                            <span class="absolute -right-[33px] top-1 w-4 h-4 rounded-full bg-blueprint-600 dark:bg-amberStruct-500 ring-4 ring-white dark:ring-slate-900"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-blueprint-100 dark:bg-slate-800 text-blueprint-800 dark:text-amberStruct-400 text-xs font-bold mb-2">2023 - حتى الآن</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">مهندسة تصميم إنشائي أولى</h3>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">مكتب الأفق للاستشارات الهندسية</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                قيادة فريق التصميم الإنشائي لمشاريع الأبراج السكنية والمجمعات التجارية، مراجعة النماذج الزلزالية، واعتماد المخططات التنفيذية النهائية.
+                            </p>
+                        </div>
+
+                        <!-- خبرة 2 -->
+                        <div class="relative">
+                            <span class="absolute -right-[33px] top-1 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-900"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold mb-2">2021 - 2023</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">مهندسة إنشائية (BIM & Design)</h3>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">شركة البنيان الحديث للمقاولات</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                إعداد النماذج الإنشائية ثلاثية الأبعاد باستخدام Revit، استخراج جداول تسليح الحديد (BBS)، والتنسيق الفني مع مهندسي الموقع.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المؤهلات العلمية والشهادات -->
+                <div>
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-blueprint-900 dark:bg-amberStruct-500 text-white dark:text-slate-950 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">التعليم والاعتمادات</h2>
+                    </div>
+
+                    <div class="relative border-r-2 border-blueprint-200 dark:border-slate-700 pr-6 space-y-8">
+                        <!-- شهادة 1 -->
+                        <div class="relative">
+                            <span class="absolute -right-[33px] top-1 w-4 h-4 rounded-full bg-blueprint-600 dark:bg-amberStruct-500 ring-4 ring-white dark:ring-slate-900"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-blueprint-100 dark:bg-slate-800 text-blueprint-800 dark:text-amberStruct-400 text-xs font-bold mb-2">2016 - 2021</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">بكالوريوس الهندسة المدنية - تخصص إنشائي</h3>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">كلية الهندسة • تقدير امتياز مع مرتبة الشرف</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                مشروع التخرج: التصميم الإنشائي والزلزالي المتكامل لبرج متعدد الاستخدامات مكون من 25 طابقاً.
+                            </p>
+                        </div>
+
+                        <!-- شهادة 2 -->
+                        <div class="relative">
+                            <span class="absolute -right-[33px] top-1 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-900"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold mb-2">اعتمادات مهنية</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">عضوية نقابة / هيئة المهندسين</h3>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">مهندس محترف معتمد • شهادة Autodesk Certified Professional</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                دورات متقدمة في التصميم المقاوم للزلازل وإدارة مشاريع التشييد (PMP).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المشاريع الهندسية (مع فلترة تفاعلية) -->
+    <section id="projects" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-sm font-bold uppercase tracking-wider text-blueprint-600 dark:text-amberStruct-400">معرض الأعمال</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">أبرز المشاريع الإنشائية</h2>
+                </div>
+
+                <!-- أزرار تصفية المشاريع -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-blueprint-900 text-white dark:bg-amberStruct-500 dark:text-slate-950 transition-all">الكل</button>
+                    <button onclick="filterProjects('highrise')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blueprint-500 transition-all">أبراج سكنية</button>
+                    <button onclick="filterProjects('commercial')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blueprint-500 transition-all">مباني تجارية</button>
+                    <button onclick="filterProjects('steel')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blueprint-500 transition-all">منشآت معدنية</button>
+                </div>
+            </div>
+
+            <!-- شبكة المشاريع -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- مشروع 1 -->
+                <div class="project-card bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col" data-category="highrise">
+                    <div class="relative h-52 bg-blueprint-950 overflow-hidden">
+                        <img src="https://placehold.co/600x400/0c4a6e/fbbf24?text=برج+النخيل+السكني" alt="برج النخيل السكني" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-xl bg-slate-950/80 backdrop-blur-sm text-amberStruct-400 text-xs font-bold">22 طابق + 3 أقبية</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">برج النخيل السكني</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                                تحليل وتصميم إنشائي كامل لنظام الجدران القصية (Shear Walls) مع لبشة مسلحة (Raft Foundation) وبلاطات فطرية (Flat Slab).
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-bold text-blueprint-600 dark:text-amberStruct-400">ETABS • SAFE • Revit</span>
+                            <button onclick="openProjectModal('برج النخيل السكني', 'تم تصميم البرج لمقاومة الأحمال الزلزالية في المنطقة الزلزالية الثانية وفق كود ACI 318 و ASCE 7. شمل العمل تحسين سماكة البلاطات مما وفر 12% من حديد التسليح.', '22 طابقاً بارتفاع إجمالي 82 متر', 'ETABS, SAFE, Revit Structure')" class="text-sm font-bold text-slate-800 dark:text-white hover:text-blueprint-600 dark:hover:text-amberStruct-400 flex items-center gap-1">
+                                <span>التفاصيل</span>
+                                <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 2 -->
+                <div class="project-card bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col" data-category="commercial">
+                    <div class="relative h-52 bg-blueprint-950 overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/38bdf8?text=مركز+الابتكار+التجاري" alt="مركز الابتكار التجاري" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-xl bg-slate-950/80 backdrop-blur-sm text-sky-400 text-xs font-bold">بحور واسعة (14م)</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">مركز الابتكار التجاري</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                                تصميم مجمع تجاري وإداري بمساحة 18,000 م² باستخدام البلاطات لاحقة الشد (Post-Tensioned Slabs) لتحقيق فراغات معمارية مفتوحة.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-bold text-blueprint-600 dark:text-amberStruct-400">SAFE • AutoCAD • BIM</span>
+                            <button onclick="openProjectModal('مركز الابتكار التجاري', 'تم استخدام نظام البلاطات لاحقة الشد لتقليل عدد الأعمدة الداخلية وزيادة المساحات التأجيرية، مع عمل تنسيق كامل للخدمات الكهروميكانيكية عبر نموذج BIM.', 'مساحة بناء 18,000 متر مربع', 'SAFE, Revit, Navisworks')" class="text-sm font-bold text-slate-800 dark:text-white hover:text-blueprint-600 dark:hover:text-amberStruct-400 flex items-center gap-1">
+                                <span>التفاصيل</span>
+                                <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 3 -->
+                <div class="project-card bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col" data-category="steel">
+                    <div class="relative h-52 bg-blueprint-950 overflow-hidden">
+                        <img src="https://placehold.co/600x400/0f172a/f59e0b?text=منشأة+صناعية+معدنية" alt="منشأة صناعية معدنية" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-xl bg-slate-950/80 backdrop-blur-sm text-amberStruct-400 text-xs font-bold">Steel Truss 36m</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">مستودع لوجستي ومنشأة معدنية</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                                تصميم هيكل معدني ببحر صافي 36 متراً (Clear Span) مع أوناش علوية (Overhead Cranes) وتصميم الوصلات الفولاذية والأساسات.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-bold text-blueprint-600 dark:text-amberStruct-400">SAP2000 • Tekla • AISC</span>
+                            <button onclick="openProjectModal('مستودع لوجستي ومنشأة معدنية', 'تحليل وتصميم الإطارات الفولاذية الجملونية (Steel Frames) وتصميم الوصلات المقاومة للعزوم (Moment Connections) وفق الكود الأمريكي AISC 360.', 'بحر صافي 36 متر وارتفاع 14 متر', 'SAP2000, IDEA StatiCa, AutoCAD')" class="text-sm font-bold text-slate-800 dark:text-white hover:text-blueprint-600 dark:hover:text-amberStruct-400 flex items-center gap-1">
+                                <span>التفاصيل</span>
+                                <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل (Contact Section) -->
+    <section id="contact" class="py-20 bg-blueprint-950 text-white relative overflow-hidden">
+        <!-- ديكور هندسي -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blueprint-600/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- معلومات التواصل -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-sm font-bold uppercase tracking-wider text-amberStruct-400">تواصل مباشر</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">هل لديك مشروع إنشائي أو فرصة عمل؟</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        يسعدني تواصلك لمناقشة الاستشارات الهندسية، التصميم الإنشائي، أو فرص التعاون المهني. سأقوم بالرد في أقرب وقت ممكن.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <!-- البريد الإلكتروني مع زر نسخ -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-amberStruct-500/20 text-amberStruct-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">البريد الإلكتروني</span>
+                                    <span id="email-text" class="font-bold text-sm sm:text-base">eng.sara.struct@example.com</span>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" aria-label="نسخ البريد" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" title="نسخ البريد الإلكتروني">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- الهاتف -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-11 h-11 rounded-xl bg-blueprint-500/20 text-sky-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">رقم الجوال / واتساب</span>
+                                <span class="font-bold text-sm sm:text-base" dir="ltr">+966 50 000 0000</span>
+                            </div>
+                        </div>
+
+                        <!-- الموقع -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">الموقع</span>
+                                <span class="font-bold text-sm sm:text-base">متاحة للعمل الحضوري وعن بُعد</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- روابط الشبكات المهنية -->
+                    <div class="flex items-center gap-4 pt-4">
+                        <a href="#contact" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-amberStruct-500 hover:text-slate-950 flex items-center justify-center text-lg transition-all">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#contact" aria-label="Behance" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-amberStruct-500 hover:text-slate-950 flex items-center justify-center text-lg transition-all">
+                            <i class="fa-brands fa-behance"></i>
+                        </a>
+                        <a href="#contact" aria-label="WhatsApp" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-amberStruct-500 hover:text-slate-950 flex items-center justify-center text-lg transition-all">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- نموذج إرسال رسالة -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-8 sm:p-10 rounded-3xl shadow-2xl">
+                    <h3 class="text-2xl font-extrabold mb-6">أرسل رسالة مباشرة</h3>
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-bold mb-2">الاسم الكامل</label>
+                                <input type="text" id="name" required placeholder="مثال: م. أحمد محمود" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blueprint-600 dark:focus:border-amberStruct-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+                                <input type="email" id="email" required placeholder="name@company.com" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blueprint-600 dark:focus:border-amberStruct-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-bold mb-2">نوع الاستفسار</label>
+                            <select id="subject" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blueprint-600 dark:focus:border-amberStruct-500 transition-colors">
+                                <option value="design">طلب تصميم إنشائي لمشروع</option>
+                                <option value="hiring">فرصة توظيف / تعاون هندسي</option>
+                                <option value="bim">نمذجة BIM ومراجعة مخططات</option>
+                                <option value="other">استفسار عام</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold mb-2">تفاصيل الرسالة</label>
+                            <textarea id="message" rows="4" required placeholder="اكتب تفاصيل مشروعك أو رسالتك هنا..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blueprint-600 dark:focus:border-amberStruct-500 transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-blueprint-900 hover:bg-blueprint-800 dark:bg-amberStruct-500 dark:hover:bg-amberStruct-600 text-white dark:text-slate-950 font-extrabold text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                            <span>إرسال الرسالة</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-900 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© <span id="year"></span> جميع الحقوق محفوظة للمهندسة سارة — مهندسة إنشائية.</p>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة لعرض تفاصيل المشروع (Modal) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+            <button onclick="closeProjectModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blueprint-100 dark:bg-slate-800 text-blueprint-800 dark:text-amberStruct-400 text-xs font-bold mb-3">
+                <i class="fa-solid fa-building"></i>
+                <span>دراسة حالة إنشائية</span>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3"></h3>
+            <p id="modal-desc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6"></p>
+            
+            <div class="space-y-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">نطاق المشروع:</span>
+                    <span id="modal-scope" class="font-bold text-slate-900 dark:text-white"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">البرامج المستخدمة:</span>
+                    <span id="modal-tools" class="font-bold text-blueprint-600 dark:text-amberStruct-400"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صندوق إشعارات مخصص (Toast Notification) بديل لـ alert() -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 font-bold text-sm border border-slate-700 dark:border-slate-200">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-lg"></i>
+            <span id="toast-message">تم بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- السكربت التفاعلي -->
+    <script>
+        // تحديث السنة تلقائياً في الفوتر
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // إدارة الوضع الليلي والنهاري (Dark Mode)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        // التحقق من تفضيل النظام عند التحميل
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlElement.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            if (htmlElement.classList.contains('dark')) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // إدارة قائمة الجوال (Mobile Menu)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // دالة إظهار الإشعارات (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // نسخ البريد الإلكتروني باستخدام execCommand لضمان التوافق داخل iFrame
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ البريد الإلكتروني للمهندسة سارة!');
+            } catch (err) {
+                showToast('تعذر النسخ تلقائياً');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // محاكاة تحميل السيرة الذاتية أو طباعتها
+        function downloadCV() {
+            showToast('جاري تجهيز ملف السيرة الذاتية (PDF)...');
+            setTimeout(() => {
+                window.print();
+            }, 800);
+        }
+
+        // تصفية المشاريع الهندسية
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blueprint-900', 'text-white', 'dark:bg-amberStruct-500', 'dark:text-slate-950');
+                btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+            });
+
+            event.currentTarget.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+            event.currentTarget.classList.add('bg-blueprint-900', 'text-white', 'dark:bg-amberStruct-500', 'dark:text-slate-950');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // التحكم بالنافذة المنبثقة للمشاريع
+        function openProjectModal(title, desc, scope, tools) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-scope').textContent = scope;
+            document.getElementById('modal-tools').textContent = tools;
+            
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') {
+                closeProjectModal();
+            }
+        });
+
+        // معالجة إرسال نموذج التواصل
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const senderName = document.getElementById('name').value;
+            showToast(`شكراً لك ${senderName}! تم إرسال رسالتك إلى م. سارة بنجاح.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
